@@ -13,6 +13,7 @@ android.api = 33
 android.minapi = 21
 android.ndk = 25b
 android.sdk = 33
+android.build_tools = 33.0.2
 android.archs = arm64-v8a,armeabi-v7a
 icon.filename = logo-ince.png
 presplash.filename = logo-ince.png
