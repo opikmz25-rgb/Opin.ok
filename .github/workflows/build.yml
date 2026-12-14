@@ -3,7 +3,6 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -20,8 +19,12 @@ jobs:
           pip install --upgrade pip
           pip install buildozer==1.5.0 cython==0.29.36
       - name: Build APK
+        env:
+          ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROIDNDK: /home/runner/.buildozer/android/platform/android-ndk
+          ACCEPT_LICENSES: 'y'
         run: |
-          buildozer -v android debug
+          yes | buildozer -v android debug || buildozer -v android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
