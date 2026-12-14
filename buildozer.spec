@@ -21,3 +21,6 @@ presplash.filename = logo-ince.png
 [buildozer]
 log_level = 2
 warn_on_root = 1
+p4a.fork = kivy
+p4a.branch = v2024.01.21
+android.archs = arm64-v8a
